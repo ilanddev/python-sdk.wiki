@@ -8,7 +8,21 @@ We have many example of the things you are able to do with the Python SDK such a
 
 [Powering on/off and deleting a VM]()
 
-Make sure you have Python installed and iland's SDK installed.
+# Requirements
+
+The only requirements to get started using iland's Python SDK is having Python and the `iland-sdk` installed. 
+
+To check if you have python installed do this in your terminal
+
+```
+python --verison
+```
+
+To confirm you have iland's Python SDK installed use this command:
+
+```
+pip list | grep iland-sdk
+```
 
 # Imports
 
