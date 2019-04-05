@@ -4,7 +4,7 @@ This is a guide to using iland's Python SDK. To get started using iland's Python
 
 We have many example of the things you are able to do with the Python SDK such as:
 
-[Create Scratch vApp]()
+[Create Scratch vApp](https://github.com/ilanddev/python-sdk/wiki/Create-Scratch-Vapp-Example)
 
 [Powering on/off and deleting a VM]()
 
