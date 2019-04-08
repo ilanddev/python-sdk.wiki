@@ -15,7 +15,7 @@ The only requirements to get started using iland's Python SDK is having Python a
 To check if you have python installed do this in your terminal
 
 ```
-python --verison
+python --version
 ```
 
 To confirm you have iland's Python SDK installed use this command:
