@@ -6,7 +6,7 @@ We have many example of the things you are able to do with the Python SDK such a
 
 [Create Scratch vApp](https://github.com/ilanddev/python-sdk/wiki/Create-Scratch-Vapp-Example)
 
-[Powering on/off and deleting a VM]()
+[Powering on/off and deleting a VM](https://github.com/ilanddev/python-sdk/wiki/VM-Power-Operations-and-Deletion)
 
 # Requirements
 
