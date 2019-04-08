@@ -29,8 +29,25 @@ def print_and_get_vapp():
             print(vapp['name'] + ' ' + vapp['uuid'])
     return vapp_uuid
 ```
+As  you can see we are using the GET endpoint `/users/{username}/inventory` to get the user's inventory, then filter for vApps by looking the `IAAS_VAPP` section of the returned inventory.
+
+We then iterate through each vApp checking to see if it's the name we are looking for.
+
+**Note** We are also printing the name and UUID of every vApp. If you don't want to do this then merely take out that line and add a `break` after you set the `vapp_uuid`.
+
+Once we have the vApp's uuid we can get it's VMs by using the GET endpoint `/vapps/{vappUuid}/vms`.
+
+```
+vapp_vms = api.get('/vapps/%s/vms' % vapp_uuid)
+vm_uuid = vapp_vms['data'][0]['uuid']
+```
+Looking at the documentation for the above endpoint [here](https://us-east-1.api.ilandcloud.com/doc/current/#/vapps/getVmsForVapp) we can see that response object has an array called `data` which is where the VMs are.
+
+In the next line of code I lazily just pull the first VM uuid that is returned. 
 
 # VM Power operations
+
+Now that we have the VM's uuid we wish to power on and off we can do that using the following code:
 
 ```
 power_on_task = api.post('/vms/%s/actions/poweron' % vm_uuid)
@@ -38,6 +55,12 @@ wait_for_synced_task(power_on_task['uuid'])
 power_off_task = api.post('/vms/%s/actions/poweroff' % vm_uuid)
 wait_for_synced_task(power_off_task['uuid'])
 ```
+
+Here we are using the POST endpoints `/vms/{vmUuid}/actions/poweron` and `/vms/{vmUuid}/actions/poweroff`.
+
+Both of these endpoints return tasks that we have to wait to be synced. If these tasks aren't synced then our actions might return errors from the API.
+
+To learn about tasks and how to wait until they are synced check out the section on tasks [here](https://github.com/ilanddev/python-sdk/wiki/Create-Scratch-Vapp-Example#getting-and-waiting-for-synced-tasks)
 
 # Deleting a VM 
 
