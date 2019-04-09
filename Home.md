@@ -1,6 +1,6 @@
 # Introduction
 
-This is a guide to using iland's Python SDK. To get started using iland's Python SDK look at the setup section [here](https://github.com/ilanddev/python-sdk)
+This is a guide to using iland's Python SDK. To get started using iland's Python SDK look at the installation section [here](https://github.com/ilanddev/python-sdk#installation).
 
 We have many example of the things you are able to do with the Python SDK such as:
 
@@ -39,7 +39,7 @@ Next before we use the SDK we need to sign in. To do this we need the following:
  * username
  * password
 
-The username and password is the one you use to login into iland's console. To get your `client_id` and `client_secret` contact `support@iland.com`.
+The username and password is the one you use to login into iland's console. To get your `client_id` and `client_secret` contact [support@iland.com](mailto:support@iland.com)
 
 After you have both of those then you can use the following code to authenticate.
 
