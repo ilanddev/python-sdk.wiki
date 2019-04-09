@@ -44,7 +44,9 @@ for item in inventory:
 
 In the above code we iterate through each companies' inventory we have access to in the first for loop and then get the vDCs for each company by using the entity type `IAAS_VDC` to get just the vDC entities.
 
-Next we iterate through each vDC printing its name and uuid. I lazily grab the first vDC uuid for vApp creation.
+You can see as well I show how to get the vApps and VMs from the user's inventory. 
+
+Next we iterate through each vDC printing its name and uuid. I lazily grab a first vDC uuid for vApp creation.
 
 # Creating a Scratch vApp
 
