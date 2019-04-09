@@ -14,9 +14,9 @@ Then you can `cd` into the `examples/create-scratch-vapp`
 
 # Getting a user's inventory
 
-To create a vApp we must pass two things, first the vDC uuid of the vDC where we want to create the vApp and secondly the build vApp request object. 
+To create a vApp we must pass two things, first the UUID of the vDC where we want to create the vApp and secondly the build vApp request object. 
 
-How do you determine what are the  required parameters for and endpoint? 
+How do you determine what are the required parameters for an endpoint? 
 
 Looking at the API documentation for `/vdcs/{vdcUuid}/actions/build-vapp` [here](https://us-east-1.api.ilandcloud.com/doc/current/#/vdcs/buildVapp) we can see the two required fields are the `vdcUuid` and the `body`.
 
@@ -28,7 +28,7 @@ Let's get a user's inventory with the GET endpoint `/users/{username}/inventory`
 inventory = api.get('/users/%s/inventory' % USERNAME)['inventory']
 ```
 
-Looking at the documentation for the inventory endpoint [here](https://us-east-1.api.ilandcloud.com/doc/current/#/users/getInventory) we can see that the endpoint returns an array called `inventory`. That is what we want.
+Looking at the documentation for the inventory endpoint [here](https://us-east-1.api.ilandcloud.com/doc/current/#/users/getInventory) we can see that the endpoint returns an array called `inventory`. This shows a user every resource they have access to.
 
 Now that we have the user's inventory we can iterate through and find vDCs. Let's do that with the following code:
 
@@ -42,7 +42,7 @@ for i in inventory:
          print(vdc['name'] + ' ' + vdc['uuid'])
 ```
 
-In the above code we iterate through each companies' inventory we have access to in the first for loop and then get the vDCs for each company by using the entity type `IAAS_VDC` to filter out entities that aren't vDCs.
+In the above code we iterate through each companies' inventory we have access to in the first for loop and then get the vDCs for each company by using the entity type `IAAS_VDC` to get just the vDC entities.
 
 Next we iterate through each vDC printing its name and uuid. I lazily grab the first vDC uuid for vApp creation.
 
@@ -84,7 +84,7 @@ def get_task(task_uuid):
     return api.get('/tasks/%s' % task_uuid)
 ```
 
-Now getting the task is useful but note that there is a field in the task response called `synced`. This tells us whether or not the task has been synced yet. 
+Note that there is a field in the task response called `synced`. This tells us whether or not the task has been synced yet. 
 
 Before doing anything with our newly created vApp and VM we must ensure that the `build-vapp` request has synced. We can do that with the following code: 
 
