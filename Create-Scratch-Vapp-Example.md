@@ -33,12 +33,12 @@ Looking at the documentation for the inventory endpoint [here](https://us-east-1
 Now that we have the user's inventory we can iterate through and find vDCs. Let's do that with the following code:
 
 ```
-vdc_uuid = ''
-for i in inventory:
-    vdcs = i['entities'][`IAAS_VDC`]
+for item in inventory:
+    vdcs = item['entities'][`IAAS_VDC`]
+    vapps = item['entities']['IAAS_VAAP']
+    vms = item['entities]['IAAS_VM']
     for vdc in vdcs:
-         if vdc_uuid == '':
-              vdc_uuid = vdc['uuid']
+         vdc_uuid = vdc['uuid']
          print(vdc['name'] + ' ' + vdc['uuid'])
 ```
 
