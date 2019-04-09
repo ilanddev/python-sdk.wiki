@@ -19,7 +19,6 @@ The following code is you look through a user's inventory looking for a particul
 ```
 def print_and_get_vapp():
     vapp_name = 'Example vApp Name'
-    vapp_uuid = ''
     inventory = api.get('/users/%s/inventory' % USERNAME)['inventory']
     for i in inventory:
         vapps = i['entities']['IAAS_VAPP']
