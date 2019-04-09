@@ -69,4 +69,4 @@ If you are doing actions on a resource such as powering on a VM, remember to wai
 ImportError: No module named 'iland'
 ```
 
-You have not installed Python iland SDK, do so with by following the instructions [here](https://github.com/ilanddev/python-sdk) or running `pip install iland-sdk`
+You have not installed Python iland SDK, do so with by following the instructions [here](https://github.com/ilanddev/python-sdk#installation) or running `pip install iland-sdk`
