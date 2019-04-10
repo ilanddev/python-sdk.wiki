@@ -36,7 +36,7 @@ Now that we have the user's inventory we can iterate through and find vDCs. Let'
 for item in inventory:
     vdcs = item['entities']['IAAS_VDC']
     vapps = item['entities']['IAAS_VAAP']
-    vms = item['entities]['IAAS_VM']
+    vms = item['entities']['IAAS_VM']
     for vdc in vdcs:
          vdc_uuid = vdc['uuid']
          print(vdc['name'] + ' ' + vdc['uuid'])
