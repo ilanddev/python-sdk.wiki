@@ -22,6 +22,7 @@ def print_and_get_vapp():
     inventory = api.get('/users/%s/inventory' % USERNAME)['inventory']
     for item in inventory:
         vapps = item['entities']['IAAS_VAPP']
+        vms = item['entities']['IAAS_VM']
         for vapp in vapps:
             if vapp['name'] == vapp_name:
                 vapp_uuid = vapp['uuid']
