@@ -8,7 +8,7 @@ We have many example of the things you are able to do with the Python SDK such a
 
 [Powering on/off and deleting a VM](https://github.com/ilanddev/python-sdk/wiki/VM-Power-Operations-and-Deletion)
 
-[Create and email a VAC tenants report] (https://github.com/ilanddev/python-sdk/wiki/Create-and-email-VAC-tenants-report)
+[Create and email a VAC tenants report](https://github.com/ilanddev/python-sdk/wiki/Create-and-email-VAC-tenants-report)
 
 # Requirements
 
