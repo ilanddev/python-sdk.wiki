@@ -1,6 +1,6 @@
 # Introduction
 
-In this example app we will show show to power on and off a VM as well as how to delete the VM.
+In this example app we will show to power on and off a VM as well as how to delete the VM.
 
 To get started either git clone the project and `cd` into the `example/power-off-vm` example or follow the steps from the [Home](https://github.com/ilanddev/python-sdk/wiki) page of the Wiki to get your project setup.
 
@@ -12,7 +12,7 @@ To do this we need the VM's uuid we want to power on/off.
 
 How do you find the uuid of a VM? Well if you know the uuid of the vApp we can easily find the UUIDs of the VMs that are within that vApp.
 
-But how do you find a vApp's uuid? One way is to look through the your user's inventory and check the name of the vApps until you find the one you are looking for. This works because names of vApps are unique, you will find that out yourself if you try creating a vApp with the same name as an existing vApp.
+But how do you find a vApp's uuid? One way is to look through your user's inventory and check the name of the vApps until you find the one you are looking for. This works because the names of vApps are unique, you will find that out yourself if you try creating a vApp with the same name as an existing vApp.
 
 The following code is you look through a user's inventory looking for a particular vApp's uuid based on its name.
 
@@ -29,21 +29,21 @@ def print_and_get_vapp():
             print(vapp['name'] + ' ' + vapp['uuid'])
     return vapp_uuid
 ```
-As  you can see we are using the GET endpoint `/users/{username}/inventory` to get the user's inventory, then filter for vApps by getting the `IAAS_VAPP` section of the returned inventory.
+As you can see we are using the GET endpoint `/users/{username}/inventory` to get the user's inventory, then filter for vApps by getting the `IAAS_VAPP` section of the returned inventory.
 
 We then iterate through each vApp checking to see if it's the name we are looking for.
 
 **Note** We are also printing the name and UUID of every vApp. If you don't want to do this then merely take out that line and add a `break` after you set the `vapp_uuid`.
 
-Once we have the vApp's uuid we can get it's VMs by using the GET endpoint `/vapps/{vappUuid}/vms`.
+Once we have the vApp's uuid we can get its VMs by using the GET endpoint `/vapps/{vappUuid}/vms`.
 
 ```
 vapp_vms = api.get('/vapps/%s/vms' % vapp_uuid)
 vm_uuid = vapp_vms['data'][0]['uuid']
 ```
-Looking at the documentation for the above endpoint [here](https://us-east-1.api.ilandcloud.com/doc/current/#/vapps/getVmsForVapp) we can see that response object has an array called `data` which is where the VMs are.
+Looking at the documentation for the above endpoint [here](https://us-east-1.api.ilandcloud.com/doc/current/#/vapps/getVmsForVapp) we can see that the response object has an array called `data` which is where the VMs are.
 
-In the next line of code I lazily get the first VM uuid that is returned. 
+In the next line of code, I lazily get the first VM uuid that is returned. 
 
 # VM Power operations
 
